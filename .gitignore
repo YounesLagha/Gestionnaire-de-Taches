@@ -1,0 +1,13 @@
+# credentials - ne jamais commiter
+config/db.php
+
+# fichiers OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# fichiers editeur
+.vscode/
+.idea/
+*.swp
+*.swo
