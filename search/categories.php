@@ -1,5 +1,5 @@
 <?php
-// categories.php - renvoie la liste des categories
+// categories.php - renvoie la liste des catégories
 
 header('Content-Type: application/json');
 
@@ -13,7 +13,9 @@ try {
         'success' => true,
         'data' => $stmt->fetchAll()
     ]);
+    exit;
 } catch (PDOException $e) {
     http_response_code(500);
     echo json_encode(['error' => 'Erreur chargement categories']);
+    exit;
 }

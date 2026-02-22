@@ -1,5 +1,5 @@
 <?php
-// list.php - recuperer les taches avec filtres et pagination
+// list.php - récuperer les taches avec filtres et pagination
 
 header('Content-Type: application/json');
 
@@ -26,7 +26,7 @@ $query = 'SELECT t.*, c.name AS category_name, c.color, u.email AS user_email
 $params = [];
 $isAdmin = ($_SESSION['role'] ?? 'user') === 'admin';
 
-// un user normal voit seulement ses taches
+// un utilisateur normal voit seulement ses taches
 if (!$isAdmin) {
     $query .= ' AND t.user_id = ?';
     $params[] = $_SESSION['user_id'];
@@ -58,7 +58,7 @@ $query .= ' ORDER BY t.due_date ASC';
 
 // compter le total
 try {
-    $countQuery = preg_replace('/SELECT .* FROM/', 'SELECT COUNT(*) AS total FROM', $query);
+    $countQuery = preg_replace('/SELECT .*? FROM/s', 'SELECT COUNT(*) AS total FROM', $query);
     $stmtCount = $pdo->prepare($countQuery);
     $stmtCount->execute($params);
     $totalTasks = $stmtCount->fetch()['total'] ?? 0;
@@ -69,7 +69,7 @@ try {
     exit;
 }
 
-// recuperer la page
+// récuperer la page
 try {
     $query .= ' LIMIT ' . intval($perPage) . ' OFFSET ' . intval($offset);
     $stmt = $pdo->prepare($query);
@@ -91,4 +91,5 @@ try {
 } catch (PDOException $e) {
     http_response_code(500);
     echo json_encode(['error' => 'Erreur chargement taches']);
+    exit;
 }

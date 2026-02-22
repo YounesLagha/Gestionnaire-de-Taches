@@ -45,7 +45,7 @@ if (!empty($errors)) {
 
 require_once __DIR__ . '/config/db.php';
 
-// verifier si le email existe deja
+// vérifier si l'email existe deja
 try {
     $stmt = $pdo->prepare('SELECT id FROM users WHERE email = ?');
     $stmt->execute([$email]);
@@ -61,7 +61,7 @@ try {
     exit;
 }
 
-// creer le compte
+// créer le compte
 try {
     $hash = password_hash($password, PASSWORD_BCRYPT);
 

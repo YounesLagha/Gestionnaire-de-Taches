@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// bloque si pas connecte
+// bloque si pas connecté
 function requireAuth() {
     if (!isset($_SESSION['user_id'])) {
         http_response_code(401);
@@ -14,7 +14,7 @@ function requireAuth() {
     }
 }
 
-// bloque si pas proprietaire ou admin
+// bloque si pas propriétaire ou admin
 function requireTaskAccess($taskUserId) {
     $isAdmin = ($_SESSION['role'] ?? 'user') === 'admin';
     if (!$isAdmin && $_SESSION['user_id'] != $taskUserId) {

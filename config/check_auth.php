@@ -1,5 +1,5 @@
 <?php
-// verifie si l'utilisateur est connecte et renvoie son info
+// vérifie si l'utilisateur est connecté et renvoie son info
 header('Content-Type: application/json');
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -17,4 +17,5 @@ if (isset($_SESSION['user_id']) && isset($_SESSION['email'])) {
     ]);
 } else {
     echo json_encode(['authenticated' => false]);
+    exit;
 }

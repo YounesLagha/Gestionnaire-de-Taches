@@ -47,6 +47,7 @@ try {
         'email' => $user['email'],
         'role' => $user['role']
     ]);
+    exit;
 
 } catch (PDOException $e) {
     http_response_code(500);

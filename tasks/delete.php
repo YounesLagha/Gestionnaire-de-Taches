@@ -22,7 +22,7 @@ if (!$taskId) {
     exit;
 }
 
-// verifier que la tache existe et que l'user a le droit
+// vérifier que la tache existe et que l'utilisateur a le droit
 try {
     $stmt = $pdo->prepare('SELECT id, user_id FROM tasks WHERE id = ?');
     $stmt->execute([$taskId]);
@@ -47,7 +47,9 @@ try {
     $stmt->execute([$taskId]);
 
     echo json_encode(['success' => true]);
+    exit;
 } catch (PDOException $e) {
     http_response_code(500);
     echo json_encode(['error' => 'Erreur suppression']);
+    exit;
 }

@@ -22,7 +22,7 @@ if (!$taskId) {
     exit;
 }
 
-// verifier que la tache existe
+// vérifier que la tache existe
 try {
     $stmt = $pdo->prepare('SELECT id, user_id FROM tasks WHERE id = ?');
     $stmt->execute([$taskId]);
@@ -113,7 +113,7 @@ if (empty($updates)) {
     exit;
 }
 
-// executer le update
+// exécuter l'update
 try {
     $values[] = $taskId;
     $sql = 'UPDATE tasks SET ' . implode(', ', $updates) . ' WHERE id = ?';
@@ -124,4 +124,5 @@ try {
 } catch (PDOException $e) {
     http_response_code(500);
     echo json_encode(['error' => 'Erreur mise a jour']);
+    exit;
 }

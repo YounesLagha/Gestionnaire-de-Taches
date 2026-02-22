@@ -41,7 +41,7 @@ if (!empty($errors)) {
     exit;
 }
 
-// verifier que la categorie existe si elle est fournie
+// vérifier que la catégorie existe si elle est fournie
 if (!empty($category_id)) {
     $stmt = $pdo->prepare('SELECT id FROM categories WHERE id = ?');
     $stmt->execute([intval($category_id)]);
@@ -69,4 +69,5 @@ try {
 } catch (PDOException $e) {
     http_response_code(500);
     echo json_encode(['error' => 'Erreur lors de la creation']);
-}
+    exit;
+    }
